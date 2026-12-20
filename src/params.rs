@@ -33,7 +33,7 @@ pub struct VoxLockParams {
     #[id = "iso"]
     pub isolation: FloatParam,
 
-    /// 0..1 linear-phase >7.35 kHz high-band air recovery amount.
+    /// 0..1 neural 7.35–24 kHz Air-band mask recovery amount (falls back to rule-based gate if model absent).
     #[id = "air"]
     pub air: FloatParam,
 

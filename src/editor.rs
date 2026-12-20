@@ -39,6 +39,7 @@ pub struct UiShared {
     pub latency_ms: Arc<Mutex<f32>>,
     pub status_msg: Arc<Mutex<String>>,
     pub is_busy: Arc<AtomicBool>,
+    pub air_neural: bool,
 }
 
 struct EditorData {
@@ -380,7 +381,11 @@ fn draw_analyzer_panel(ui: &mut egui::Ui, data: &mut EditorData, sr: f32) {
             painter.text(
                 egui::pos2(x_air + 4.0, rect.top() + 6.0),
                 egui::Align2::LEFT_TOP,
-                "AIR 7.35k",
+                if data.shared.air_neural {
+                    "AIR 7.35k · NN"
+                } else {
+                    "AIR 7.35k"
+                },
                 egui::FontId::proportional(9.0),
                 egui::Color32::from_rgba_unmultiplied(ACCENT_CYAN.r(), ACCENT_CYAN.g(), ACCENT_CYAN.b(), 150),
             );

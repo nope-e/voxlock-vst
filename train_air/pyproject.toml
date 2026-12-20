@@ -1,0 +1,29 @@
+[project]
+name = "voxlock-train-air"
+version = "0.1.0"
+description = "Lightweight causal 7.35-24 kHz neural Air mask training & ONNX export for VoxLock VST3"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.5.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "soundfile>=0.12.1",
+    "datasets>=3.0.0",
+    "huggingface-hub>=0.25.0",
+    "onnx>=1.17.0",
+    "onnxruntime>=1.20.0",
+    "tqdm>=4.66.0",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu124", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]

@@ -4,6 +4,7 @@ use std::sync::Arc;
 use nih_plug::prelude::*;
 use parking_lot::Mutex;
 
+pub mod air;
 pub mod analyzer;
 pub mod editor;
 pub mod engine;
@@ -29,6 +30,7 @@ pub struct VoxLockPlugin {
     latency_ms: Arc<Mutex<f32>>,
     status_msg: Arc<Mutex<String>>,
     is_busy: Arc<AtomicBool>,
+    air_neural: bool,
 
     sample_rate: f32,
     is_offline: bool,
@@ -51,6 +53,7 @@ impl Default for VoxLockPlugin {
     fn default() -> Self {
         let engine = VoxLockEngine::new();
         let enroller = engine.enroll_handle();
+        let air_neural = engine.air_model_ready;
         let status = if engine.model_ready {
             String::new()
         } else {
@@ -70,6 +73,7 @@ impl Default for VoxLockPlugin {
             )),
             status_msg: Arc::new(Mutex::new(status)),
             is_busy: Arc::new(AtomicBool::new(false)),
+            air_neural,
             sample_rate: HOST_SAMPLE_RATE as f32,
             is_offline: false,
             in_resampler: StreamingResampler::new(HOST_SAMPLE_RATE as f64, HOST_SAMPLE_RATE as f64),
@@ -330,6 +334,7 @@ impl Plugin for VoxLockPlugin {
             latency_ms: self.latency_ms.clone(),
             status_msg: self.status_msg.clone(),
             is_busy: self.is_busy.clone(),
+            air_neural: self.air_neural,
         });
         editor::create_editor(self.params.clone(), shared)
     }

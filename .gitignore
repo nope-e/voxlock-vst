@@ -21,6 +21,8 @@ solovoice_tse_v2.json
 
 # ML training artifacts
 .venv/
+.uv-cache/
+.hf-cache/
 __pycache__/
 *.pyc
 *.pt
