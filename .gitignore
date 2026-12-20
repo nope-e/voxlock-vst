@@ -4,6 +4,7 @@
 
 # Packaged release bundle and compiled/native binaries
 /VoxLock-Release/
+/VoxLock-Release.7z
 *.vst3
 *.clap
 *.dll
