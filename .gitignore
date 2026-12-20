@@ -1,0 +1,39 @@
+# Rust build artifacts (keep Cargo.lock tracked)
+/target/
+**/*.rs.bk
+
+# Packaged release bundle and compiled/native binaries
+/VoxLock-Release/
+*.vst3
+*.clap
+*.dll
+*.pdb
+*.lib
+*.exp
+
+# Keep official VoxLock models in /Models/ tracked; ignore other ONNX exports
+*.onnx
+!/Models/*.onnx
+solovoice_tse_v2.json
+*.wav
+*.flac
+*.mp3
+
+# ML training artifacts
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+datasets/
+runs/
+
+# Temp, OS, and IDE files
+/.tmp/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
